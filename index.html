@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security Toolkit</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #050b18;
+    color: #eaf4ff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 550px;
+    padding: 30px;
+    background: #0d1930;
+    border: 1px solid #087cff;
+    border-radius: 18px;
+    box-shadow: 0 0 30px #0066ff30;
+}
+
+h1 {
+    color: #29a9ff;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: #91a8c4;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 9px;
+    border: 1px solid #167bdc;
+    background: #071226;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: #087cff;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #005ac5;
+}
+
+.result {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.bar {
+    height: 10px;
+    background: #25354e;
+    border-radius: 10px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #20d9ff;
+    transition: .3s;
+}
+
+.tips {
+    color: #a9bdd5;
+    line-height: 2;
+    font-size: 14px;
+}
+
+footer {
+    margin-top: 25px;
+    text-align: center;
+    color: #6685a8;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🛡 CYBER TOOLKIT</h1>
+
+<p class="subtitle">
+Password Security Analyzer
+</p>
+
+<input
+type="password"
+id="password"
+placeholder="Enter a test password"
+autocomplete="off"
+>
+
+<button onclick="checkPassword()">
+ANALYZE PASSWORD
+</button>
+
+<div class="bar">
+<div class="progress" id="progress"></div>
+</div>
+
+<div class="result" id="result">
+Waiting for analysis...
+</div>
+
+<h3>Security Checklist</h3>
+
+<div class="tips" id="tips">
+Enter a password to start checking.
+</div>
+
+<footer>
+EDUCATIONAL PROJECT • LOCAL ANALYSIS ONLY
+</footer>
+
+</div>
+
+<script>
+
+function checkPassword() {
+
+    let password = document.getElementById("password").value;
+
+    let score = 0;
+    let tips = [];
+
+    if (password.length >= 12) {
+        score++;
+    } else {
+        tips.push("Use at least 12 characters.");
+    }
+
+    if (/[A-Z]/.test(password)) {
+        score++;
+    } else {
+        tips.push("Add uppercase letters.");
+    }
+
+    if (/[a-z]/.test(password)) {
+        score++;
+    } else {
+        tips.push("Add lowercase letters.");
+    }
+
+    if (/[0-9]/.test(password)) {
+        score++;
+    } else {
+        tips.push("Add numbers.");
+    }
+
+    if (/[^A-Za-z0-9]/.test(password)) {
+        score++;
+    } else {
+        tips.push("Add special characters.");
+    }
+
+    let levels = [
+        "Very Weak",
+        "Weak",
+        "Fair",
+        "Good",
+        "Strong",
+        "Very Strong"
+    ];
+
+    document.getElementById("result").innerText =
+        levels[score];
+
+    document.getElementById("progress").style.width =
+        (score / 5 * 100) + "%";
+
+    if (tips.length === 0) {
+        tips.push("Great! All basic checks passed.");
+    }
+
+    document.getElementById("tips").innerHTML =
+        tips.map(t => "• " + t).join("<br>");
+
+}
+
+</script>
+
+</body>
+</html>
