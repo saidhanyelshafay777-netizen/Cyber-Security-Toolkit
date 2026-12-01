@@ -3,212 +3,532 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cyber Security Toolkit</title>
-
+<title>SENTINEL X | Cyber Defense Center</title>
 <style>
-* {
-    box-sizing: border-box;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
 
-body {
-    margin: 0;
-    background: #050b18;
-    color: #eaf4ff;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
+:root{
+ --bg:#080d18;--panel:#101a2b;--panel2:#142238;
+ --line:#23344e;--text:#e8f1ff;--muted:#8295b2;
+ --cyan:#36d9ff;--green:#39e6a2;--red:#ff5475;
+ --yellow:#ffc857;--purple:#a78bfa;
 }
-
-.container {
-    width: 90%;
-    max-width: 550px;
-    padding: 30px;
-    background: #0d1930;
-    border: 1px solid #087cff;
-    border-radius: 18px;
-    box-shadow: 0 0 30px #0066ff30;
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0b1321;border-right:1px solid var(--line);padding:25px 16px;flex-shrink:0}
+.brand{font-size:21px;font-weight:800;letter-spacing:2px;margin:5px 8px 35px}
+.brand span{color:var(--cyan)}
+.brand small{display:block;color:var(--muted);font:10px 'Space Mono';letter-spacing:3px;margin-top:7px}
+.nav-label{font-size:10px;color:#647995;letter-spacing:2px;margin:25px 10px 10px}
+.nav{width:100%;border:0;background:transparent;color:var(--muted);text-align:left;padding:13px 12px;border-radius:9px;margin:3px 0;display:flex;gap:12px;align-items:center;font-size:13px}
+.nav:hover,.nav.active{background:#17283e;color:var(--cyan)}
+.nav.active{border-left:3px solid var(--cyan)}
+.sidebar-foot{margin:50px 8px 0;color:var(--muted);font-size:11px;line-height:1.8}
+.main{flex:1;min-width:0;padding:28px 34px;max-width:1500px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
+.eyebrow{font:11px 'Space Mono';color:var(--cyan);letter-spacing:2px}
+h1{font-size:25px;margin:7px 0}
+.subtitle{font-size:12px;color:var(--muted);line-height:1.7}
+.status{font:11px 'Space Mono';color:var(--green);border:1px solid #235c4a;background:#102c27;padding:10px 13px;border-radius:8px;white-space:nowrap}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;gap:15px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}
+.card{background:linear-gradient(145deg,var(--panel),#0e1727);border:1px solid var(--line);border-radius:13px;padding:19px;min-width:0}
+.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.stat-icon{color:var(--cyan);font-size:18px}
+.stat-num{font-size:29px;font-weight:800;margin:15px 0 5px}
+.stat-note{font-size:10px;color:var(--muted)}
+.green{color:var(--green)}.red{color:var(--red)}
+.yellow{color:var(--yellow)}.cyan{color:var(--cyan)}
+.two{grid-template-columns:1.5fr 1fr}
+.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card-title{font-size:14px;font-weight:700;margin-bottom:5px}
+.card-sub{font-size:11px;color:var(--muted);margin-bottom:18px;line-height:1.7}
+.event{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.event:last-child{border:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
+.dot.red{background:var(--red)}.dot.yellow{background:var(--yellow)}
+.event-main{flex:1;min-width:0}
+.event-main strong{font-size:12px;display:block}
+.event-main small{font-size:10px;color:var(--muted)}
+.event-time{font:10px 'Space Mono';color:var(--muted)}
+.score-wrap{display:flex;align-items:center;gap:18px;margin:22px 0}
+.score-ring{width:105px;height:105px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) 0deg 270deg,#26354b 270deg);position:relative}
+.score-ring:before{content:"";position:absolute;inset:8px;background:var(--panel);border-radius:50%}
+.score-ring strong{z-index:1;font-size:27px}
+.score-caption{font-size:12px;color:var(--muted);line-height:1.7}
+.btn{border:1px solid #28516b;background:#10283c;color:var(--cyan);padding:11px 15px;border-radius:8px;font-size:12px;font-weight:700}
+.btn:hover{background:#183d55}
+.btn.primary{background:var(--cyan);color:#06121d;border:0}
+.btn.danger{border-color:#743247;color:var(--red);background:#321b2a}
+.input{width:100%;background:#091321;border:1px solid var(--line);border-radius:8px;padding:13px;color:var(--text);outline:none;margin:9px 0 13px}
+.input:focus{border-color:var(--cyan)}
+label{font-size:11px;color:var(--muted)}
+.result{padding:14px;border-radius:9px;background:#0a1423;border:1px solid var(--line);margin-top:14px;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.bar{height:7px;background:#26364b;border-radius:9px;overflow:hidden;margin:12px 0}
+.bar span{height:100%;display:block;background:var(--green);width:0%;transition:.3s}
+.check{display:flex;gap:11px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
+.check input{accent-color:var(--green);width:16px;height:16px}
+.tag{font:10px 'Space Mono';padding:5px 8px;border-radius:5px;background:#1a2b42;color:var(--cyan)}
+.table{width:100%;border-collapse:collapse;font-size:11px}
+.table th,.table td{text-align:left;padding:13px 9px;border-bottom:1px solid var(--line)}
+.table th{color:var(--muted);font-weight:500}
+.table td{overflow-wrap:anywhere}
+.footer{text-align:center;color:#61738d;font:10px 'Space Mono';padding:30px 0}
+.meter{height:8px;background:#26364b;border-radius:10px;margin:12px 0;overflow:hidden}
+.meter div{height:100%;width:0;background:var(--red);transition:.3s}
+@media(max-width:900px){
+ .sidebar{width:195px}.main{padding:22px}
+ .stats{grid-template-columns:repeat(2,1fr)}
 }
-
-h1 {
-    color: #29a9ff;
-    text-align: center;
-}
-
-.subtitle {
-    text-align: center;
-    color: #91a8c4;
-}
-
-input {
-    width: 100%;
-    padding: 15px;
-    margin-top: 20px;
-    border-radius: 9px;
-    border: 1px solid #167bdc;
-    background: #071226;
-    color: white;
-    font-size: 16px;
-}
-
-button {
-    width: 100%;
-    padding: 14px;
-    margin-top: 15px;
-    background: #087cff;
-    border: none;
-    border-radius: 9px;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #005ac5;
-}
-
-.result {
-    margin-top: 25px;
-    text-align: center;
-    font-size: 19px;
-    font-weight: bold;
-}
-
-.bar {
-    height: 10px;
-    background: #25354e;
-    border-radius: 10px;
-    margin-top: 15px;
-    overflow: hidden;
-}
-
-.progress {
-    height: 100%;
-    width: 0%;
-    background: #20d9ff;
-    transition: .3s;
-}
-
-.tips {
-    color: #a9bdd5;
-    line-height: 2;
-    font-size: 14px;
-}
-
-footer {
-    margin-top: 25px;
-    text-align: center;
-    color: #6685a8;
-    font-size: 12px;
+@media(max-width:650px){
+ .layout{display:block}
+ .sidebar{width:100%;padding:12px;display:flex;align-items:center;gap:5px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+ .brand{font-size:15px;margin:0 10px 0 0;white-space:nowrap}
+ .brand small{display:none}
+ .nav-label,.sidebar-foot{display:none}
+ .nav{width:auto;white-space:nowrap;padding:10px;font-size:11px}
+ .main{padding:20px 13px}
+ .two,.tool-grid{grid-template-columns:1fr}
+ .topbar{align-items:flex-start}
+ .status{font-size:9px}
+ .table{font-size:9px}
+ .table th,.table td{padding:10px 5px}
 }
 </style>
 </head>
 
 <body>
+<div class="layout">
 
-<div class="container">
+<aside class="sidebar">
+ <div class="brand">SENTINEL<span>X</span>
+  <small>CYBER DEFENSE CENTER</small>
+ </div>
 
-<h1>🛡 CYBER TOOLKIT</h1>
+ <div class="nav-label">MAIN MENU</div>
+ <button class="nav active" data-page="dashboard">◈ Dashboard</button>
+ <button class="nav" data-page="threats">⌁ Threat Monitor</button>
+ <button class="nav" data-page="phishing">◎ Phishing Lab</button>
+ <button class="nav" data-page="password">⌑ Password Lab</button>
+ <button class="nav" data-page="security">◇ Security Audit</button>
 
-<p class="subtitle">
-Password Security Analyzer
-</p>
+ <div class="sidebar-foot">
+ SYSTEM VERSION 1.0<br>
+ EDUCATIONAL SIMULATION<br>
+ <span class="green">● ALL SYSTEMS READY</span>
+ </div>
+</aside>
 
-<input
-type="password"
-id="password"
-placeholder="Enter a test password"
-autocomplete="off"
->
+<main class="main">
 
-<button onclick="checkPassword()">
-ANALYZE PASSWORD
-</button>
+<header class="topbar">
+ <div>
+  <div class="eyebrow">SECURITY OPERATIONS / <span id="sectionName">OVERVIEW</span></div>
+  <h1 id="pageTitle">Command Center</h1>
+  <div class="subtitle">Your personal cybersecurity monitoring dashboard.</div>
+ </div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
 
-<div class="bar">
-<div class="progress" id="progress"></div>
-</div>
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
 
-<div class="result" id="result">
-Waiting for analysis...
-</div>
+ <div class="grid stats">
+  <div class="card">
+   <div class="stat-top">THREATS DETECTED <span class="stat-icon">⌁</span></div>
+   <div class="stat-num red" id="threatCount">08</div>
+   <div class="stat-note">Simulated security events</div>
+  </div>
 
-<h3>Security Checklist</h3>
+  <div class="card">
+   <div class="stat-top">SYSTEM STATUS <span class="stat-icon">◈</span></div>
+   <div class="stat-num green">SECURE</div>
+   <div class="stat-note">Demo environment active</div>
+  </div>
 
-<div class="tips" id="tips">
-Enter a password to start checking.
-</div>
+  <div class="card">
+   <div class="stat-top">TOOLS AVAILABLE <span class="stat-icon">⌘</span></div>
+   <div class="stat-num">04</div>
+   <div class="stat-note">Interactive security tools</div>
+  </div>
 
-<footer>
-EDUCATIONAL PROJECT • LOCAL ANALYSIS ONLY
-</footer>
+  <div class="card">
+   <div class="stat-top">AUDIT SCORE <span class="stat-icon">◇</span></div>
+   <div class="stat-num cyan" id="dashScore">75%</div>
+   <div class="stat-note">Based on your checklist</div>
+  </div>
+ </div>
 
+ <div class="grid two">
+  <div class="card">
+   <div class="card-title">Security Event Stream</div>
+   <div class="card-sub">Illustrative events from a simulated environment</div>
+   <div id="events"></div>
+   <button class="btn" onclick="addEvent()">+ Generate demo event</button>
+  </div>
+
+  <div class="card">
+   <div class="card-title">Security Posture</div>
+   <div class="card-sub">Personal protection checklist</div>
+   <div class="score-wrap">
+    <div class="score-ring" id="scoreRing"><strong id="scoreNumber">75</strong></div>
+    <div class="score-caption">
+     Your security<br>readiness score<br>
+     <b class="green" id="scoreLabel">GOOD</b>
+    </div>
+   </div>
+   <div class="bar"><span id="scoreBar" style="width:75%"></span></div>
+   <button class="btn primary" onclick="showPage('security')">Run Security Audit →</button>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:15px">
+  <div class="card-title">Mission Briefing</div>
+  <p class="subtitle" style="line-height:1.9">
+   SENTINEL X is an educational cybersecurity command center.
+   Explore defensive security concepts, evaluate password quality,
+   identify suspicious URL patterns, and review your personal
+   security habits.
+  </p>
+ </div>
+</section>
+
+<!-- THREAT MONITOR -->
+<section class="page" id="threats">
+ <div class="card">
+  <div class="card-title">Threat Monitor</div>
+  <div class="card-sub">
+   A simulated security event feed — no real devices or networks are monitored.
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+   <button class="btn primary" onclick="addEvent()">Generate event</button>
+   <button class="btn" onclick="clearEvents()">Clear feed</button>
+  </div>
+  <div id="fullEvents"></div>
+ </div>
+</section>
+
+<!-- PHISHING LAB -->
+<section class="page" id="phishing">
+ <div class="grid two">
+  <div class="card">
+   <div class="card-title">Phishing URL Analyzer</div>
+   <div class="card-sub">Check a URL for common suspicious patterns.</div>
+
+   <label>ENTER A URL TO ANALYZE</label>
+   <input class="input" id="urlInput" placeholder="https://example.com">
+
+   <button class="btn primary" onclick="analyzeURL()">Analyze URL →</button>
+   <div class="result" id="urlResult">Waiting for URL analysis...</div>
+  </div>
+
+  <div class="card">
+   <div class="card-title">What to look for</div>
+   <div class="card-sub">Common phishing warning signs</div>
+
+   <div class="event"><span class="dot red"></span>
+    <div class="event-main"><strong>Misleading domain</strong><small>Look for misspellings and extra words.</small></div>
+   </div>
+   <div class="event"><span class="dot yellow"></span>
+    <div class="event-main"><strong>Unusual URL structure</strong><small>Long or confusing addresses deserve attention.</small></div>
+   </div>
+   <div class="event"><span class="dot red"></span>
+    <div class="event-main"><strong>IP address in URL</strong><small>Unexpected numeric hosts can be suspicious.</small></div>
+   </div>
+   <div class="event"><span class="dot yellow"></span>
+    <div class="event-main"><strong>Insecure connection</strong><small>HTTP does not encrypt the connection.</small></div>
+   </div>
+   <div class="result">Important: This is a basic educational heuristic, not a guarantee that a URL is safe or malicious.</div>
+  </div>
+ </div>
+</section>
+
+<!-- PASSWORD LAB -->
+<section class="page" id="password">
+ <div class="grid tool-grid">
+
+  <div class="card">
+   <div class="card-title">Password Strength Analyzer</div>
+   <div class="card-sub">Evaluate a password locally in your browser.</div>
+
+   <label>ENTER PASSWORD</label>
+   <input class="input" type="password" id="passwordInput" placeholder="Enter a test password" oninput="checkPassword()">
+
+   <div class="meter"><div id="passwordMeter"></div></div>
+   <div class="result" id="passwordResult">Your password analysis will appear here.</div>
+   <p class="subtitle">Do not enter your real account password. Use a test password.</p>
+  </div>
+
+  <div class="card">
+   <div class="card-title">Secure Password Generator</div>
+   <div class="card-sub">Generate a random password using your browser's secure random generator.</div>
+
+   <label>PASSWORD LENGTH</label>
+   <input class="input" type="number" id="passLength" min="8" max="64" value="20">
+
+   <button class="btn primary" onclick="generatePassword()">Generate Password</button>
+   <div class="result" id="generatedPassword">Your generated password will appear here.</div>
+   <button class="btn" style="margin-top:12px" onclick="copyPassword()">Copy Password</button>
+  </div>
+
+ </div>
+</section>
+
+<!-- SECURITY AUDIT -->
+<section class="page" id="security">
+ <div class="card">
+  <div class="card-title">Personal Security Audit</div>
+  <div class="card-sub">Check the security habits you currently follow. This is a self-assessment, not a device scan.</div>
+
+  <div id="auditList">
+   <label class="check"><input type="checkbox" class="audit-check" checked> I use unique passwords for important accounts.</label>
+   <label class="check"><input type="checkbox" class="audit-check" checked> I use multi-factor authentication where available.</label>
+   <label class="check"><input type="checkbox" class="audit-check" checked> I keep my operating system updated.</label>
+   <label class="check"><input type="checkbox" class="audit-check"> I review links before opening them.</label>
+   <label class="check"><input type="checkbox" class="audit-check"> I avoid unknown email attachments.</label>
+   <label class="check"><input type="checkbox" class="audit-check"> I have a recent backup of important files.</label>
+   <label class="check"><input type="checkbox" class="audit-check"> I use a screen lock on my devices.</label>
+   <label class="check"><input type="checkbox" class="audit-check"> I check account login alerts.</label>
+  </div>
+
+  <div class="score-wrap">
+   <div class="score-ring" id="auditRing"><strong id="auditNumber">38</strong></div>
+   <div class="score-caption">Your personal<br>security score<br><b class="green" id="auditLabel">GOOD START</b></div>
+  </div>
+
+  <div class="bar"><span id="auditBar" style="width:38%"></span></div>
+  <button class="btn primary" onclick="updateAudit()">Recalculate score</button>
+ </div>
+</section>
+
+<div class="footer">SENTINEL X // EDUCATIONAL CYBERSECURITY PROJECT // VERSION 1.0</div>
+</main>
 </div>
 
 <script>
+const pageInfo = {
+ dashboard:["Command Center","OVERVIEW"],
+ threats:["Threat Monitor","LIVE SIMULATION"],
+ phishing:["Phishing Analysis Lab","URL INTELLIGENCE"],
+ password:["Password Security Lab","CREDENTIAL SECURITY"],
+ security:["Security Audit","PROTECTION CHECK"]
+};
 
-function checkPassword() {
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
 
-    let password = document.getElementById("password").value;
+ document.getElementById(id).classList.add("active");
+ document.querySelector(`[data-page="${id}"]`).classList.add("active");
 
-    let score = 0;
-    let tips = [];
-
-    if (password.length >= 12) {
-        score++;
-    } else {
-        tips.push("Use at least 12 characters.");
-    }
-
-    if (/[A-Z]/.test(password)) {
-        score++;
-    } else {
-        tips.push("Add uppercase letters.");
-    }
-
-    if (/[a-z]/.test(password)) {
-        score++;
-    } else {
-        tips.push("Add lowercase letters.");
-    }
-
-    if (/[0-9]/.test(password)) {
-        score++;
-    } else {
-        tips.push("Add numbers.");
-    }
-
-    if (/[^A-Za-z0-9]/.test(password)) {
-        score++;
-    } else {
-        tips.push("Add special characters.");
-    }
-
-    let levels = [
-        "Very Weak",
-        "Weak",
-        "Fair",
-        "Good",
-        "Strong",
-        "Very Strong"
-    ];
-
-    document.getElementById("result").innerText =
-        levels[score];
-
-    document.getElementById("progress").style.width =
-        (score / 5 * 100) + "%";
-
-    if (tips.length === 0) {
-        tips.push("Great! All basic checks passed.");
-    }
-
-    document.getElementById("tips").innerHTML =
-        tips.map(t => "• " + t).join("<br>");
-
+ document.getElementById("pageTitle").textContent=pageInfo[id][0];
+ document.getElementById("sectionName").textContent=pageInfo[id][1];
 }
 
-</script>
+document.querySelectorAll(".nav").forEach(btn=>{
+ btn.addEventListener("click",()=>showPage(btn.dataset.page));
+});
 
+// SIMULATED EVENTS
+let events=[
+ {name:"Suspicious login attempt",detail:"Demo authentication event",level:"red",time:"21:42:08"},
+ {name:"Firewall rule reviewed",detail:"Demo policy review",level:"green",time:"21:38:11"},
+ {name:"Unusual traffic pattern",detail:"Demo network event",level:"yellow",time:"21:31:45"},
+ {name:"Security update completed",detail:"Demo system update",level:"green",time:"21:20:03"}
+];
+
+const demoEvents=[
+ ["Multiple failed login attempts","Authentication simulation","red"],
+ ["Unusual traffic detected","Network simulation","yellow"],
+ ["Security policy reviewed","System simulation","green"],
+ ["Suspicious URL reported","Awareness simulation","red"],
+ ["Backup verification completed","System simulation","green"],
+ ["New device sign-in alert","Account simulation","yellow"]
+];
+
+function renderEvents(){
+ const html=events.map(e=>`
+ <div class="event">
+  <span class="dot ${e.level}"></span>
+  <div class="event-main">
+   <strong>${e.name}</strong>
+   <small>${e.detail}</small>
+  </div>
+  <span class="event-time">${e.time}</span>
+ </div>`).join("");
+
+ document.getElementById("events").innerHTML=html;
+ document.getElementById("fullEvents").innerHTML=`
+ <table class="table">
+ <thead><tr><th>EVENT</th><th>DETAIL</th><th>TIME</th><th>LEVEL</th></tr></thead>
+ <tbody>${events.map(e=>`
+ <tr><td>${e.name}</td><td>${e.detail}</td><td>${e.time}</td>
+ <td class="${e.level}">${e.level.toUpperCase()}</td></tr>`).join("")}</tbody>
+ </table>`;
+ document.getElementById("threatCount").textContent=String(events.filter(e=>e.level==="red").length).padStart(2,"0");
+}
+
+function addEvent(){
+ const e=demoEvents[Math.floor(Math.random()*demoEvents.length)];
+ const time=new Date().toLocaleTimeString("en-GB");
+ events.unshift({name:e[0],detail:e[1],level:e[2],time});
+ events=events.slice(0,15);
+ renderEvents();
+}
+
+function clearEvents(){
+ events=[];
+ renderEvents();
+}
+
+renderEvents();
+
+// URL ANALYZER
+function analyzeURL(){
+ const input=document.getElementById("urlInput").value.trim();
+ const output=document.getElementById("urlResult");
+
+ if(!input){
+  output.textContent="Please enter a URL first.";
+  return;
+ }
+
+ let url;
+ try{
+  url=new URL(input.includes("://")?input:"https://"+input);
+ }catch{
+  output.textContent="Invalid URL format. Please check your input.";
+  return;
+ }
+
+ const reasons=[];
+ const host=url.hostname.toLowerCase();
+
+ if(url.protocol!=="https:") reasons.push("The URL does not use HTTPS.");
+ if(url.username||url.password) reasons.push("The URL contains embedded credentials.");
+ if(host.startsWith("xn--")||host.includes(".xn--")) reasons.push("The domain uses internationalized encoding.");
+ if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) reasons.push("The hostname is an IP address.");
+ if(host.split(".").length>4) reasons.push("The hostname has an unusually high number of subdomains.");
+ if(input.length>120) reasons.push("The URL is unusually long.");
+ if((input.match(/-/g)||[]).length>=4) reasons.push("The URL contains many hyphens.");
+ if(/login|verify|account|secure|update|password/i.test(url.pathname+url.search))
+  reasons.push("The path contains words commonly used in account-related lures.");
+
+ if(reasons.length===0){
+  output.innerHTML='<span class="green">● No obvious warning signs found.</span><br>This basic check cannot guarantee that a website is safe.';
+ }else{
+  output.innerHTML='<span class="red">⚠ Potential warning signs found</span><br>'+reasons.map(r=>"• "+r).join("<br>")+'<br><br>Do not enter personal information unless you independently verify the website.';
+ }
+}
+
+// PASSWORD ANALYZER
+function checkPassword(){
+ const p=document.getElementById("passwordInput").value;
+ const meter=document.getElementById("passwordMeter");
+ const result=document.getElementById("passwordResult");
+
+ if(!p){
+  meter.style.width="0%";
+  result.textContent="Your password analysis will appear here.";
+  return;
+ }
+
+ let score=0;
+ if(p.length>=8)score++;
+ if(p.length>=12)score++;
+ if(p.length>=16)score++;
+ if(/[a-z]/.test(p))score++;
+ if(/[A-Z]/.test(p))score++;
+ if(/[0-9]/.test(p))score++;
+ if(/[^A-Za-z0-9]/.test(p))score++;
+
+ const common=["password","12345678","qwerty","admin","letmein","welcome"];
+ if(common.includes(p.toLowerCase()))score=0;
+
+ const percent=Math.round(score/7*100);
+ meter.style.width=percent+"%";
+ meter.style.background=percent>=75?"var(--green)":percent>=45?"var(--yellow)":"var(--red)";
+
+ let label=percent>=75?"STRONG":percent>=45?"MODERATE":"WEAK";
+ result.innerHTML=`<b>${label}</b><br>Strength score: ${percent}%<br>Password length: ${p.length} characters<br><span class="subtitle">This is a simple educational estimate, not a password-cracking test.</span>`;
+}
+
+// SECURE RANDOM PASSWORD GENERATOR
+function randomIndex(max){
+ const array=new Uint32Array(1);
+ const limit=Math.floor(4294967296/max)*max;
+ let value;
+ do{
+  crypto.getRandomValues(array);
+  value=array[0];
+ }while(value>=limit);
+ return value%max;
+}
+
+function generatePassword(){
+ const length=Number(document.getElementById("passLength").value);
+ const output=document.getElementById("generatedPassword");
+
+ if(!Number.isInteger(length)||length<8||length>64){
+  output.textContent="Choose a length between 8 and 64.";
+  return;
+ }
+
+ if(!window.crypto||!crypto.getRandomValues){
+  output.textContent="Secure random generation is not supported in this browser.";
+  return;
+ }
+
+ const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?";
+ let password="";
+ for(let i=0;i<length;i++){
+  password+=chars[randomIndex(chars.length)];
+ }
+ output.textContent=password;
+}
+
+function copyPassword(){
+ const value=document.getElementById("generatedPassword").textContent;
+ if(!value||value.includes("appear")||value.includes("Choose")||value.includes("not supported")){
+  alert("Generate a password first.");
+  return;
+ }
+ navigator.clipboard.writeText(value)
+  .then(()=>alert("Password copied!"))
+  .catch(()=>alert("Copy is unavailable. Select and copy the password manually."));
+}
+
+// SECURITY AUDIT
+function updateAudit(){
+ const checks=[...document.querySelectorAll(".audit-check")];
+ const done=checks.filter(c=>c.checked).length;
+ const score=Math.round(done/checks.length*100);
+
+ document.getElementById("auditNumber").textContent=score;
+ document.getElementById("auditBar").style.width=score+"%";
+ document.getElementById("auditRing").style.background=
+  `conic-gradient(var(--green) ${score*3.6}deg,#26354b 0deg)`;
+
+ document.getElementById("dashScore").textContent=score+"%";
+ document.getElementById("scoreNumber").textContent=score;
+ document.getElementById("scoreBar").style.width=score+"%";
+ document.getElementById("scoreRing").style.background=
+  `conic-gradient(var(--green) ${score*3.6}deg,#26354b 0deg)`;
+
+ let label=score>=80?"EXCELLENT":score>=50?"GOOD START":"NEEDS IMPROVEMENT";
+ document.getElementById("auditLabel").textContent=label;
+ document.getElementById("scoreLabel").textContent=label;
+}
+
+document.querySelectorAll(".audit-check").forEach(c=>{
+ c.addEventListener("change",updateAudit);
+});
+
+updateAudit();
+</script>
 </body>
 </html>
